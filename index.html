@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wayne Enterprises - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Gotham Biblioteca</h1>
+    </header>
+
+    <div id="auth-container" class="card">
+        <h2>Acesse a Bat-Rede</h2>
+        <div class="tabs">
+            <button id="tab-login" class="active" onclick="mudarModo('login')">Login</button>
+            <button id="tab-cadastro" onclick="mudarModo('cadastro')">Cadastro</button>
+        </div>
+        
+        <form id="auth-form">
+            <input type="text" id="nome" placeholder="Seu Nome" class="hidden">
+            <input type="email" id="email" placeholder="Seu E-mail" required>
+            <input type="password" id="senha" placeholder="Sua Senha" required>
+            <button type="submit" id="btn-auth-submit">Entrar</button>
+        </form>
+        <p id="auth-erro" class="error-msg"></p>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let modoAuth = 'login';
+
+        function mudarModo(modo) {
+            modoAuth = modo;
+            const campoNome = document.getElementById('nome');
+            if (modo === 'login') {
+                campoNome.classList.add('hidden');
+                campoNome.removeAttribute('required');
+                document.getElementById('btn-auth-submit').innerText = 'Entrar';
+                document.getElementById('tab-login').classList.add('active');
+                document.getElementById('tab-cadastro').classList.remove('active');
+            } else {
+                campoNome.classList.remove('hidden');
+                campoNome.setAttribute('required', 'true');
+                document.getElementById('btn-auth-submit').innerText = 'Cadastrar';
+                document.getElementById('tab-cadastro').classList.add('active');
+                document.getElementById('tab-login').classList.remove('active');
+            }
+        }
+
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const erroPainel = document.getElementById('auth-erro');
+            erroPainel.innerText = '';
+            
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+            const nome = document.getElementById('nome').value;
+
+            const rota = modoAuth === 'login' ? '/login' : '/cadastro';
+            const corpo = modoAuth === 'login' ? { email, senha } : { nome, email, senha };
+
+            try {
+                const res = await fetch(`${API_URL}${rota}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(corpo)
+                });
+
+                const dados = await res.json();
+                if (!res.ok) throw new Error(dados.erro || 'Falha na comunicação.');
+
+                localStorage.setItem('usuarioLogado', JSON.stringify(dados.usuario));
+                window.location.href = 'biblioteca.html';
+            } catch (err) {
+                erroPainel.innerText = err.message;
+            }
+        });
+    </script>
+</body>
+</html>

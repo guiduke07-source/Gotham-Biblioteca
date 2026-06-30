@@ -1,0 +1,124 @@
+:root {
+    --bat-black: #11141a;
+    --bat-dark: #1c2029;
+    --bat-gold: #ffcc00;
+    --bat-gray: #a0aab2;
+    --text-light: #ffffff;
+}
+
+body {
+    background-color: var(--bat-black);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: var(--bat-dark);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--bat-gold);
+}
+
+h1, h2, h3 { color: var(--bat-gold); margin: 0 0 10px 0; }
+
+nav button {
+    margin-left: 10px;
+    background: transparent;
+    color: var(--bat-gold);
+    border: 1px solid var(--bat-gold);
+}
+nav button:hover {
+    background: var(--bat-gold);
+    color: black;
+}
+
+.card {
+    background: var(--bat-dark);
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+.tabs { display: flex; margin-bottom: 20px; gap: 10px; }
+.tabs button {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--bat-gray);
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.tabs button.active {
+    color: var(--bat-gold);
+    border-bottom: 2px solid var(--bat-gold);
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #2d323f;
+    border: 1px solid var(--bat-gray);
+    color: white;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    background: var(--bat-gold);
+    color: black;
+    border: none;
+    padding: 12px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+button:hover { opacity: 0.9; }
+.btn-danger { background: #ff4a4a; color: white; }
+
+.hidden { display: none !important; }
+.error-msg { color: #ff4a4a; font-size: 14px; text-align: center; }
+
+/* Grid da Biblioteca */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+.item-card {
+    background: var(--bat-dark);
+    padding: 20px;
+    border-radius: 6px;
+    border-left: 5px solid var(--bat-gold);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Container do Chat dedicado */
+.chat-page-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: var(--bat-dark);
+    border: 2px solid var(--bat-gold);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.chatbot-header { background: var(--bat-gold); color: black; padding: 15px; font-weight: bold; }
+.chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #151921;}
+.msg { padding: 10px 14px; border-radius: 8px; max-width: 75%; font-size: 14px; line-height: 1.4; }
+.msg.user { background: #3a4150; color: white; align-self: flex-end; }
+.msg.bot { background: var(--bat-gold); color: black; align-self: flex-start; border-bottom-left-radius: 0; }
+.chat-input { display: flex; border-top: 2px solid var(--bat-black); }
+.chat-input input { border: none; border-radius: 0; margin: 0; flex: 1; }
+.chat-input button { border-radius: 0; padding: 0 25px; }

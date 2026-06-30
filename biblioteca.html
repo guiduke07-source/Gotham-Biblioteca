@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wayne Enterprises - Biblioteca</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Gotham Library</h1>
+        <nav>
+            <button onclick="window.location.href='suporte.html'">Abrir Suporte</button>
+            <button id="btn-logout" class="btn-danger">Sair</button>
+        </nav>
+    </header>
+
+    <main style="padding: 20px;">
+        <h2 style="text-align: center;">Acervo do Cavaleiro das Trevas</h2>
+        <div id="biblioteca-grid" class="grid"></div>
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        
+        const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
+        if (!usuario) { window.location.href = 'index.html'; }
+
+        async function carregarAcervo() {
+            try {
+                const res = await fetch(`${API_URL}/acervo`);
+                const itens = await res.json();
+                const grid = document.getElementById('biblioteca-grid');
+                
+                grid.innerHTML = ""; // Limpa o grid para evitar duplicações
+
+                if (itens.length === 0) {
+                    grid.innerHTML = "<p style='text-align:center; width:100%; color:var(--bat-gray);'>Nenhum item encontrado.</p>";
+                    return;
+                }
+
+                // Renderiza os itens SEM o botão de detalhes
+                grid.innerHTML = itens.map(item => `
+                    <div class="item-card">
+                        <h3>${item.titulo}</h3>
+                        <small>Tipo: <strong>${item.tipo.toUpperCase()}</strong> (${item.ano_lancamento})</small>
+                        <p style="margin-top: 10px; line-height: 1.4;">${item.descricao}</p>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error('Erro ao carregar acervo', err);
+            }
+        }
+
+        document.getElementById('btn-logout').addEventListener('click', () => {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        });
+
+        carregarAcervo();
+    </script>
+</body>
+</html>
